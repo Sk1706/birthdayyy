@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Suba 🎂</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+background-size:400% 400%;
+animation:bg 10s infinite alternate;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+
+.card{
+background:rgba(255,255,255,0.2);
+padding:40px;
+border-radius:20px;
+width:75%;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#ffe5ec;
+}
+
+#cake{
+font-size:80px;
+display:none;
+cursor:pointer;
+}
+
+#message{
+margin-top:20px;
+font-size:20px;
+white-space:pre-line;
+}
+
+.firework{
+position:absolute;
+font-size:30px;
+animation:explode 1s linear infinite;
+}
+
+@keyframes explode{
+0%{transform:scale(0); opacity:1}
+100%{transform:scale(3); opacity:0}
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday Suba 🎉</h1>
+
+<button onclick="start()">Start Surprise 🎁</button>
+
+<div id="cake" onclick="cutCake()">🎂</div>
+
+<p id="message"></p>
+
+</div>
+
+<audio id="song">
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<script>
+
+var text=`Thank you for everything, Suba.
+
+Thank you for always being a support to me.
+Thank you for being true and genuine.
+Thank you for having the patience to listen to all my stories and silly talks.
+
+I truly appreciate you and I’m really grateful to have you in my life.
+
+Once again, Happy Birthday Suba! 🎂
+May your day be filled with happiness, smiles, and beautiful moments.`;
+
+var i=0;
+
+function start(){
+document.getElementById("song").play();
+document.getElementById("cake").style.display="block";
+}
+
+function cutCake(){
+startFireworks();
+typeWriter();
+}
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("message").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+function startFireworks(){
+setInterval(()=>{
+var f=document.createElement("div");
+f.className="firework";
+f.innerHTML="🎆";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+document.body.appendChild(f);
+
+setTimeout(()=>{f.remove();},1000);
+},300);
+}
+
+setInterval(()=>{
+var h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+
+setTimeout(()=>{h.remove();},6000);
+},400);
+
+</script>
+
+</body>
+</html>
